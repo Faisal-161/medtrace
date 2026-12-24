@@ -6,7 +6,19 @@ MedTrace answers questions about breast cancer using only the documents you give
 
 > For research and education. Not medical advice.
 
-[**Live demo**](https://medtrace-faisal.streamlit.app/) · [Eval results](#results)
+[![CI](https://github.com/Faisal-161/medtrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Faisal-161/medtrace/actions/workflows/ci.yml)
+
+[**Live demo**](https://medtrace-faisal.streamlit.app/) · [Eval results](#results) · [Quick start](#quick-start)
+
+```text
+$ medtrace ask "How is HER2 status tested?"
+HER2 status is tested with immunohistochemistry (IHC) or in situ hybridization (ISH). [1] ...
+  [1] her2_and_receptors.md
+
+$ medtrace ask "What is the capital of France?"
+I don't have enough evidence in the indexed sources to answer that.
+  (abstained: low_retrieval_relevance)
+```
 
 ---
 
@@ -41,7 +53,7 @@ flowchart LR
 
 ## Results
 
-Baseline run: offline extractive generator + hashing embeddings, on the 16-question demo set (12 answerable, 4 off-topic). Reproduce with `make eval`.
+Baseline run: offline extractive generator + hashing embeddings, on the 16-question demo set (12 answerable, 4 off-topic). Reproduce with `make eval` (it builds the index first if needed). CI runs the same eval on every push as a quality gate.
 
 | Metric | Baseline |
 | --- | --- |
@@ -57,7 +69,7 @@ The demo set is small and written alongside the sample documents, so these numbe
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-handle>/medtrace && cd medtrace
+git clone https://github.com/Faisal-161/medtrace && cd medtrace
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[api,ui,dev]"
 cp .env.example .env
@@ -65,7 +77,7 @@ cp .env.example .env
 python -m medtrace.cli ingest data/sample
 python -m medtrace.cli ask "How is HER2 status tested?"
 make test      # unit + pipeline tests, including hallucination checks
-make eval      # metrics in eval/results.json
+make eval      # builds the index if missing; metrics in eval/results.json
 make api       # http://localhost:8000/docs
 make ui        # Streamlit demo
 ```
@@ -124,10 +136,11 @@ tests/           including scripted "hallucinating LLM" tests
 - [ ] 100-question eval set; compare plain RAG vs hybrid vs GraphRAG
 - [ ] Neo4j-backed knowledge graph (OncoKG: SNOMED CT, UMLS, TCGA)
 - [ ] LLM-as-judge faithfulness scoring alongside the lexical support score
-- [ ] Deploy API + UI (Hugging Face Spaces or Fly.io)
+- [x] Deploy the UI ([Streamlit Community Cloud](https://medtrace-faisal.streamlit.app/))
+- [ ] Deploy the API
 
 ## About
 
-Built by **Md Faisal Islam**, AI Engineer. This project grew out of my research on knowledge-graph-grounded clinical LLMs and uncertainty-aware models with the University of Idaho. faisalislam1610@gmail.com
+Built by **Md Faisal Islam**, AI Engineer ([portfolio](https://faisal-161.github.io/cv2/)). Also see [DocFlow Agent](https://github.com/Faisal-161/docflow-agent) (agentic invoice processing with human approval) and [Diligence Agents](https://github.com/Faisal-161/diligence-agents) (multi-agent vs single-agent benchmark). faisalislam1610@gmail.com
 
 MIT License.
