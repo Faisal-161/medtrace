@@ -15,8 +15,11 @@ ui:
 test:
 	pytest -q
 
-eval:
-	python -m medtrace.cli eval
+eval: index/meta.json
+	python -m medtrace.cli eval --out eval/results.json
+
+index/meta.json:
+	python -m medtrace.cli ingest data/sample
 
 docker:
 	docker compose up --build
